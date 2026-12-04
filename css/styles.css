@@ -1,0 +1,210 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f2f2f2;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+#contenedor {
+    width: 90%;
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 25px;
+    background-color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+}
+
+#contenedor h1 {
+    padding-bottom: 15px;
+    color: #1d1d1d;
+    font-size: 24px;
+}
+
+/* Contadores y Progreso */
+#contadores {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+#progreso {
+    margin-bottom: 20px;
+}
+
+/* barra de progreso */
+progress {
+    width: 100%;
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background-color: #e0e0e0;
+    margin-bottom: 6px;
+}
+
+progress::-webkit-progress-bar {
+    background-color: #e0e0e0;
+    border-radius: 6px;
+}
+
+progress::-webkit-progress-value {
+    background-color: rgb(29, 115, 206);
+    border-radius: 6px;
+    transition: width 0.3s ease;
+}
+
+progress::-moz-progress-bar {
+    background-color: rgb(29, 115, 206);
+    border-radius: 6px;
+}
+
+#progreso p {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Agregar  */
+#agregar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+#tareaNew {
+    flex: 1;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#tareaNew:focus {
+    border-color: rgb(29, 115, 206);
+}
+
+#tareaNew[aria-invalid="true"] {
+    border-color: #e53935;
+}
+
+#tareaNew::placeholder {
+    color: #aaa;
+}
+
+#agrega {
+    height: 40px;
+    padding: 0 20px;
+    background-color: rgb(29, 115, 206);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+#agrega:hover {
+    background-color: rgba(29, 115, 206, 0.85);
+}
+
+/* Error */
+#error {
+    color: #e53935;
+    font-size: 13px;
+    margin-bottom: 20px;
+    min-height: 18px;
+}
+
+/*  Lista de Tareas */
+#lista-tareas {
+    width: 100%;
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+
+#lista-tareas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+.texto-tarea {
+    font-size: 15px;
+    color: #333;
+    word-break: break-word;
+    margin-right: 10px;
+}
+
+.botones-tarea {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+/* Botones */
+.btn-completar, .btn-eliminar {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: white;
+    transition: opacity 0.2s;
+}
+
+.btn-completar {
+    background-color: rgb(29, 115, 206);
+}
+
+.btn-completar:hover {
+    opacity: 0.9;
+}
+
+.btn-completar:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.btn-eliminar {
+    background-color: #e53935;
+}
+
+.btn-eliminar:hover {
+    opacity: 0.9;
+}
+
+/* Tareas */
+#lista-tareas li.completada {
+    background-color: #eafaf1;
+    border-color: #d4efdf;
+}
+
+#lista-tareas li.completada .texto-tarea {
+    text-decoration: line-through;
+    color: #888;
+}
+
